@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homens de Fé</title>
-<meta name="description" content="Grupo de homens da igreja: palavra do dia, próximos eventos, agenda, cadastro e pedidos de oração.">
+<meta name="description" content="Grupo de Varões Gertsêmani: palavra do dia, próximos eventos, agenda, cadastro e pedidos de oração.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✝️%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,15 +12,15 @@
 
 <style>
   :root {
-    --pine-900: #0e1f1b;
-    --pine-800: #132a24;
-    --pine-700: #1a3830;
-    --pine-600: #24493f;
+    --navy-900: #0a1a2f;
+    --navy-800: #0f2441;
+    --navy-700: #153259;
+    --navy-600: #1d4175;
     --brass: #dba843;
     --brass-dark: #b8862a;
     --bone: #efece2;
-    --sage: #9db3a7;
-    --ink: #0e1f1b;
+    --sage: #a3b6d1;
+    --ink: #0a1a2f;
     --radius: 6px;
     --serif: "Bitter", Georgia, "Times New Roman", serif;
     --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -31,7 +31,7 @@
   html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
     margin: 0;
-    background: var(--pine-900);
+    background: var(--navy-900);
     color: var(--bone);
     font-family: var(--sans);
     font-size: 1.0625rem;
@@ -44,10 +44,16 @@
 
   .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
 
+  /* ---------- Leaderboard ---------- */
+  .leaderboard { background: var(--navy-800); padding: .5rem 1rem; text-align: center; border-bottom: 1px solid rgba(239, 236, 226, .1); }
+  .leaderboard a, .leaderboard picture { display: inline-block; line-height: 0; }
+  .leaderboard img { display: block; width: 100%; max-width: 728px; height: auto; border-radius: 4px; }
+  @media (max-width: 767px) { .leaderboard img { max-width: 320px; } }
+
   /* ---------- Header ---------- */
   .topbar {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(14, 31, 27, .92);
+    background: rgba(10, 26, 47, .92);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid rgba(239, 236, 226, .1);
   }
@@ -79,7 +85,7 @@
     padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 7vw, 5rem);
     background:
       linear-gradient(90deg, var(--brass) 0 6px, transparent 6px),
-      var(--pine-900);
+      var(--navy-900);
     background-repeat: no-repeat;
   }
   .hero .wrap { padding-left: clamp(1rem, 4vw, 3rem); }
@@ -102,7 +108,7 @@
 
   /* ---------- Sections ---------- */
   section.block { padding: clamp(3rem, 7vw, 5rem) 0; }
-  section.block.alt { background: var(--pine-800); }
+  section.block.alt { background: var(--navy-800); }
   .section-head { margin-bottom: 2rem; max-width: 60ch; }
   .section-head h2 {
     font-family: var(--serif); font-weight: 800;
@@ -113,7 +119,7 @@
 
   /* ---------- Carousel ---------- */
   .carousel { position: relative; }
-  .viewport { overflow: hidden; border-radius: var(--radius); border: 1px solid rgba(239, 236, 226, .12); background: var(--pine-700); }
+  .viewport { overflow: hidden; border-radius: var(--radius); border: 1px solid rgba(239, 236, 226, .12); background: var(--navy-700); }
   .track { display: flex; transition: transform .6s cubic-bezier(.65, 0, .25, 1); }
   .slide { flex: 0 0 100%; display: grid; grid-template-columns: 190px 1fr; min-height: 270px; }
   .slide-date {
@@ -155,6 +161,23 @@
     padding: 2rem; color: var(--sage);
   }
 
+  /* ---------- Aniversariantes ---------- */
+  #aniversarios { border-top: 1px solid rgba(239, 236, 226, .1); }
+  .bdays { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.5rem; }
+  .bday { margin: 0; }
+  .bday-photo {
+    aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius);
+    border: 3px solid var(--brass); background: var(--navy-700);
+    display: grid; place-items: center;
+  }
+  .bday-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .bday-initial { font-family: var(--serif); font-weight: 800; font-size: 3.5rem; color: var(--brass); }
+  .bday figcaption { margin-top: .6rem; display: flex; flex-direction: column; line-height: 1.3; }
+  .bday figcaption strong { font-family: var(--serif); font-weight: 700; font-size: 1.1rem; }
+  .bday figcaption span { color: var(--sage); font-size: .95rem; }
+  .bday.today .bday-photo { box-shadow: 0 0 0 4px rgba(219, 168, 67, .3); }
+  .bday.today figcaption span { color: var(--brass); font-weight: 600; }
+
   /* ---------- Agenda ---------- */
   .years { display: flex; gap: .5rem; margin-bottom: 2rem; flex-wrap: wrap; }
   .year-btn {
@@ -184,7 +207,7 @@
   }
 
   /* ---------- Footer ---------- */
-  footer { background: var(--pine-800); padding: 3rem 0 2.5rem; border-top: 1px solid rgba(239, 236, 226, .1); }
+  footer { background: var(--navy-800); padding: 3rem 0 2.5rem; border-top: 1px solid rgba(239, 236, 226, .1); }
   .foot-grid { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center; }
   .foot-grid h2 { font-family: var(--serif); font-size: 1.5rem; margin: 0 0 .25rem; }
   .foot-grid p { margin: 0; color: var(--sage); }
@@ -193,10 +216,10 @@
   /* ---------- Prayer dialog ---------- */
   dialog {
     width: min(560px, calc(100% - 2rem));
-    background: var(--pine-700); color: var(--bone);
+    background: var(--navy-700); color: var(--bone);
     border: 1px solid rgba(239, 236, 226, .2); border-radius: 10px; padding: 0;
   }
-  dialog::backdrop { background: rgba(5, 14, 12, .75); }
+  dialog::backdrop { background: rgba(3, 10, 20, .78); }
   .dlg { padding: 1.75rem; }
   .dlg-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 1rem; }
   .dlg h2 { font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; margin: 0; }
@@ -206,7 +229,7 @@
   label { display: block; font-weight: 600; margin-bottom: .35rem; }
   input[type="text"], textarea {
     width: 100%; font: inherit; color: var(--bone);
-    background: var(--pine-900); border: 2px solid rgba(239, 236, 226, .2);
+    background: var(--navy-900); border: 2px solid rgba(239, 236, 226, .2);
     border-radius: var(--radius); padding: .8rem .9rem;
   }
   textarea { min-height: 170px; resize: vertical; }
@@ -240,6 +263,8 @@
 </head>
 
 <body>
+
+<div class="leaderboard" id="leaderboard" hidden></div>
 
 <header class="topbar">
   <div class="wrap">
@@ -278,6 +303,17 @@
           Fale conosco
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- ANIVERSARIANTES DO MÊS (aparece só se houver aniversariantes) -->
+  <section class="block" id="aniversarios" aria-labelledby="bdayTitle" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="bdayTitle"></h2>
+        <p>Que Deus abençoe a vida de cada irmão.</p>
+      </div>
+      <div class="bdays" id="bdays"></div>
     </div>
   </section>
 
@@ -373,27 +409,45 @@
    CONFIGURAÇÃO: edite apenas esta parte para personalizar a página
    ===================================================================== */
 const CONFIG = {
-  groupName: "Homens de Fé",
-  churchName: "Igreja Exemplo",
+  groupName: "Grupo de Varões Gestsêmani",
+  churchName: "Igreja Assembléia de Deus - Brás Sede",
 
   // Link do formulário do Google já existente (cadastro no grupo)
-  signupUrl: "https://forms.gle/COLE-O-LINK-AQUI",
+  signupUrl: "https://docs.google.com/forms/d/e/1FAIpQLScP15_IDcEXV5kYDj5A9ROX9rf5SWiSLNYRjwmTa9x1KAYJDw/viewform?usp=dialog",
 
   // WhatsApp com código do país + DDD + número, só dígitos. Ex.: 5511999998888
-  whatsapp: "5511999999999",
+  whatsapp: "5511992891606",
   whatsappMessage: "Olá! Vim pelo site do grupo de homens e gostaria de falar com vocês.",
 
   // Instagram
-  instagramUrl: "https://www.instagram.com/SEU_PERFIL/",
-  instagramHandle: "@seu_perfil",
+  instagramUrl: "https://www.instagram.com/varoesadbras_sede/",
+  instagramHandle: "@varoesadbras_sede",
 
   // Pedidos de oração: endereço do Formspree (ex.: "https://formspree.io/f/abcdwxyz").
   // Se deixar vazio, o pedido é enviado pelo WhatsApp do grupo.
-  prayerEndpoint: ""
+  prayerEndpoint: "",
+
+  // Planilha do Google (opcional): cole o link CSV de cada aba publicada na web.
+  // Deixando vazio, a página usa os eventos e versículos escritos neste arquivo.
+  sheets: {
+    eventos: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSJSaxmbItFCrNLY3ypBXJkuXm8u3a_CXUuw2erhPYObqxJYLhbR4Jmfl-8ahRv6oKN3H74Otapj3y_/pub?gid=946715721&single=true&output=csv",
+    versiculos: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSJSaxmbItFCrNLY3ypBXJkuXm8u3a_CXUuw2erhPYObqxJYLhbR4Jmfl-8ahRv6oKN3H74Otapj3y_/pub?gid=1057267903&single=true&output=csv",
+    aniversariantes: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSJSaxmbItFCrNLY3ypBXJkuXm8u3a_CXUuw2erhPYObqxJYLhbR4Jmfl-8ahRv6oKN3H74Otapj3y_/pub?gid=1371123651&single=true&output=csv"
+  },
+
+  // Leaderboard (banner no topo). Suba as imagens no repositório e informe o nome do arquivo.
+  // mobile: 640x200 px (exibido a 320x100) | desktop: 1456x180 px (exibido a 728x90)
+  // Se deixar as imagens vazias, o banner não aparece.
+  banner: {
+    mobile: "banner-mobile.png",
+    desktop: "banner-mobile.png",
+    link: "",
+    alt: "Banner do grupo"
+  }
 };
 
 /* Eventos: date no formato AAAA-MM-DD. Pode adicionar, remover e editar à vontade. */
-const EVENTS = [
+let EVENTS = [
   { date: "2026-12-19", time: "19h30", title: "Confraternização de fim de ano", place: "Salão da igreja", desc: "Jantar, testemunhos e um tempo de gratidão pelo ano que passou. Traga a família." },
   { date: "2027-01-16", time: "8h", title: "Café da manhã de início de ano", place: "Salão da igreja", desc: "Planejamento do ano e oração pelas metas do grupo." },
   { date: "2027-02-20", time: "19h", title: "Encontro mensal", place: "Sala 3", desc: "Estudo bíblico e partilha. Tema: o homem como líder-servo." },
@@ -409,7 +463,7 @@ const EVENTS = [
 ];
 
 /* Versículos da Palavra do dia: um por dia, em rodízio (Almeida Revista e Corrigida). */
-const VERSES = [
+let VERSES = [
   { t: "Não to mandei eu? Esforça-te, e tem bom ânimo; não pasmes, nem te espantes, porque o Senhor teu Deus é contigo, por onde quer que andares.", r: "Josué 1:9" },
   { t: "Posso todas as coisas em Cristo que me fortalece.", r: "Filipenses 4:13" },
   { t: "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.", r: "Provérbios 3:5" },
@@ -479,11 +533,106 @@ $("#btnInstagram").href = CONFIG.instagramUrl;
 $("#igHandle").textContent = CONFIG.instagramHandle;
 $("#copy").textContent = `© ${today.getFullYear()} ${CONFIG.groupName}, ${CONFIG.churchName}.`;
 
+/* ---------- Leaderboard (banner do topo) ---------- */
+(function leaderboard() {
+  const b = CONFIG.banner || {};
+  const mobile = b.mobile || b.desktop;
+  const desktop = b.desktop || b.mobile;
+  if (!mobile) return;
+  const pic = document.createElement("picture");
+  const src = document.createElement("source");
+  src.media = "(min-width: 768px)";
+  src.srcset = desktop;
+  const img = new Image();
+  img.src = mobile;
+  img.alt = b.alt || "";
+  img.width = 320; img.height = 100;
+  pic.append(src, img);
+  const box = $("#leaderboard");
+  if (b.link) {
+    const a = document.createElement("a");
+    a.href = b.link; a.target = "_blank"; a.rel = "noopener";
+    a.append(pic); box.append(a);
+  } else box.append(pic);
+  box.hidden = false;
+})();
+
+/* ---------- Planilha do Google ---------- */
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell); rows.push(row); row = []; cell = "";
+    } else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+async function loadSheet(url) {
+  if (!url) return null;
+  const res = await fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const rows = parseCSV(await res.text());
+  const head = (rows.shift() || []).map(norm);
+  return rows.filter((r) => r.some((c) => c.trim()))
+    .map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])));
+}
+const toISO = (s) => {
+  let m = (s || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return m[0];
+  m = (s || "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : null;
+};
+const parseDM = (s) => {
+  let m = (s || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return { d: +m[3], m: +m[2] - 1 };
+  m = (s || "").match(/^(\d{1,2})\/(\d{1,2})/);
+  return m ? { d: +m[1], m: +m[2] - 1 } : null;
+};
+const driveId = (s) => {
+  const m = (s || "").match(/\/d\/([\w-]+)/) || (s || "").match(/[?&]id=([\w-]+)/) || (s || "").match(/^([\w-]{20,})$/);
+  return m ? m[1] : "";
+};
+const localISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+let BIRTHDAYS = [];
+async function loadAll() {
+  const s = CONFIG.sheets || {};
+  const [ev, vs, bd] = await Promise.all([s.eventos, s.versiculos, s.aniversariantes].map((u) => loadSheet(u).catch(() => null)));
+  if (ev) {
+    const list = ev.map((r) => ({ date: toISO(r.data), time: r.horario, title: r.titulo, place: r.local, desc: r.descricao })).filter((e) => e.date && e.title);
+    if (list.length) EVENTS = list;
+  }
+  if (vs) {
+    const list = vs.map((r) => ({ t: r.versiculo, r: r.referencia, date: toISO(r.data) })).filter((v) => v.t);
+    if (list.length) VERSES = list;
+  }
+  if (bd) {
+    BIRTHDAYS = bd.map((r) => {
+      const dm = parseDM(r.nascimento);
+      return dm && r.nome ? { name: r.nome, d: dm.d, m: dm.m, photo: driveId(r.foto) } : null;
+    }).filter(Boolean);
+  }
+}
+
+function renderAll() {
+
 /* ---------- Palavra do dia ---------- */
 (function verseOfTheDay() {
   const startOfYear = new Date(today.getFullYear(), 0, 0);
   const dayOfYear = Math.floor((today - startOfYear) / 864e5);
-  const v = VERSES[dayOfYear % VERSES.length];
+  const rotation = VERSES.filter((x) => !x.date);
+  const pool = rotation.length ? rotation : VERSES;
+  const v = VERSES.find((x) => x.date === localISO(today)) || pool[dayOfYear % pool.length];
   $("#verseText").textContent = `“${v.t}”`;
   $("#verseRef").textContent = v.r;
   $("#verseDate").textContent = fmtLong.format(today);
@@ -640,6 +789,38 @@ const upcoming = events.filter((e) => e.d >= today);
   }
   render();
 })();
+
+/* ---------- Aniversariantes do mês ---------- */
+(function birthdays() {
+  const list = BIRTHDAYS.filter((b) => b.m === today.getMonth()).sort((a, b) => a.d - b.d);
+  if (!list.length) return;
+  $("#bdayTitle").textContent = `Parabéns aos aniversariantes de ${fmtMonth.format(today)}`;
+  const wrap = $("#bdays");
+  list.forEach((b) => {
+    const isToday = b.d === today.getDate();
+    const fig = el("figure", "bday" + (isToday ? " today" : ""));
+    const frame = el("div", "bday-photo");
+    const fallback = () => { frame.textContent = ""; frame.append(el("span", "bday-initial", b.name.trim().charAt(0).toUpperCase())); };
+    if (b.photo) {
+      const img = new Image();
+      img.alt = `Foto de ${b.name}`;
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.src = `https://drive.google.com/thumbnail?id=${b.photo}&sz=w600`;
+      img.addEventListener("error", fallback);
+      frame.append(img);
+    } else fallback();
+    const cap = el("figcaption");
+    cap.append(el("strong", "", b.name), el("span", "", isToday ? "Hoje é o dia dele!" : `Dia ${b.d}`));
+    fig.append(frame, cap);
+    wrap.append(fig);
+  });
+  $("#aniversarios").hidden = false;
+})();
+
+}
+
+loadAll().then(renderAll);
 
 /* ---------- Pedido de oração ---------- */
 (function prayer() {
